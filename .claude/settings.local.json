@@ -12,7 +12,8 @@
       "Bash(D:/2026/nouise/backend/venv/Scripts/pip.exe install:*)",
       "Bash(curl:*)",
       "Bash(ls:*)",
-      "Bash(git remote:*)"
+      "Bash(git remote:*)",
+      "Bash(git push:*)"
     ]
   }
 }
