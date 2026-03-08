@@ -1,0 +1,23 @@
+[
+  {
+    "id": "dd-ruo-2024",
+    "title": "Dataset Distillation as Data Compression: A Rate-Utility Perspective",
+    "authors": ["Youneng Bao", "Yiping Liu", "Zhuo Chen", "Yongsheng Liang", "Mu Li", "Kede Ma"],
+    "venue": "Conference/Journal Name",
+    "year": 2024,
+    "abstract": "Driven by the \"scale-is-everything\" paradigm, modern machine learning increasingly demands ever-larger datasets and models. Dataset Distillation (DD) alleviates this by compressing large datasets into small sets of synthetic samples, while preserving their full utility. Yet, existing methods either maximize performance under fixed storage budgets or pursue suitable synthetic data representations for redundancy removal independently, failing to jointly achieve superior balance between compression and model accuracy across multiple domains, budgets, and architectures.",
+    "thumbnail": "https://nouise.github.io/DD-RUO/static/results/full_images/system_page1.png",
+    "links": {
+      "project": "https://nouise.github.io/DD-RUO/",
+      "paper": "",
+      "code": "",
+      "arxiv": ""
+    },
+    "tags": ["Dataset Distillation", "Data Compression", "Machine Learning"],
+    "highlights": [
+      "170× compression ratio improvement",
+      "Maintained accuracy across CIFAR-10, CIFAR-100, and ImageNet-128",
+      "Novel bits-per-class (bpc) metric"
+    ]
+  }
+]

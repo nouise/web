@@ -1,0 +1,13 @@
+[
+  {
+    "id": "blog-001",
+    "title": "示例博客标题",
+    "date": "2024-03-03",
+    "category": "Machine Learning",
+    "tags": ["Deep Learning", "Research"],
+    "excerpt": "这是博客的简短摘要，用于在列表页展示...",
+    "content": "博客的完整内容（支持Markdown格式）...",
+    "thumbnail": "",
+    "readTime": "5 min"
+  }
+]

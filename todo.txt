@@ -1,0 +1,13 @@
+现在首页有一些细节需要优化和完善，
+1.机器学习研究员 · 数据集蒸馏 · 深度学习 这三个关键字，改为，数据集蒸馏，data-centric AI,
+2.致力于通过创新的算法和技术推动人工智能的发展， 专注于数据集蒸馏和高效机器学习模型的研究。
+这个部分的内容改成一些名言的滚动吧，“make it work, make it right,make it fast”,"Don't repeat yourself.","If it hurts, do it more frequently, and bring the pain forward.","first do it right,then do it fast."
+3.10+
+发表论文
+500+
+论文引用
+5+
+研究项目
+3
+开源工具 这里相关论文就按照我实际的论文数量统计，不需要论文引用，不需要开源工具，而改成实际的项目，博客的数量，以及留言的数量。
+4.目前的最新文章好像还没有显示，是个bug需要修复。

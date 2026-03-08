@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(source:*)",
+      "Bash(venv/Scripts/python.exe:*)",
+      "Bash(rm:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(npx skills:*)",
+      "Bash(venv/Scripts/activate.bat:*)",
+      "Bash(npm run:*)",
+      "Bash(D:/2026/nouise/backend/venv/Scripts/python.exe:*)",
+      "Bash(D:/2026/nouise/backend/venv/Scripts/pip.exe install:*)",
+      "Bash(curl:*)",
+      "Bash(ls:*)",
+      "Bash(git remote:*)"
+    ]
+  }
+}

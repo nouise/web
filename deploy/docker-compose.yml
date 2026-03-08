@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  # PostgreSQL 数据库
+  postgres:
+    image: postgres:15-alpine
+    container_name: nouise-postgres
+    environment:
+      POSTGRES_USER: nouise
+      POSTGRES_PASSWORD: your_secure_password
+      POSTGRES_DB: nouise
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nouise -d nouise"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nouise-network
+
+  # Redis 缓存
+  redis:
+    image: redis:7-alpine
+    container_name: nouise-redis
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nouise-network
+
+  # 后端 API
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: nouise-backend
+    environment:
+      - DATABASE_URL=postgresql://nouise:your_secure_password@postgres:5432/nouise
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY=your-production-secret-key-change-this
+      - DEBUG=false
+      - ALLOWED_ORIGINS=http://localhost,https://your-domain.com
+    volumes:
+      - ../backend/uploads:/app/uploads
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - nouise-network
+    restart: unless-stopped
+    command: gunicorn app.main:app -c gunicorn.conf.py
+
+  # 前端 Nginx
+  nginx:
+    image: nginx:alpine
+    container_name: nouise-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ../frontend/dist:/var/www/nouise/frontend/dist:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - backend
+    networks:
+      - nouise-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  nouise-network:
+    driver: bridge
